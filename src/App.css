@@ -1,42 +1,210 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 2rem;
+/* App.css: scoped utility styles for small demos. Avoid global overrides; main site styles live in index.css */
+
+
+/* Bag page styles inspired by design */
+/* make sure bag page always covers viewport & has fallback color to avoid white gaps when scrolling */
+.bag-page {
+  padding: 2.5rem;
+  color: #e6eef8;
+  background: linear-gradient(180deg, #0c2230 0%, #0b1f2a 100%);
+  background-color: #0b1f2a; /* fallback for browsers that don't render gradient during scroll */
+  min-height: 100vh;
+}
+
+/* Ensure html/root also have dark background so no white shows through */
+html, body, #root {
+  background-color: #0b1f2a;
+}
+
+.bag-page h2 {
+  font-size: 2rem;
+  margin-bottom: 1.25rem;
+  color: #eaf6ff;
+}
+
+.bag-table {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.18));
+  border-radius: 14px;
+  padding: 1rem;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 -8px 20px rgba(255,255,255,0.01);
+}
+
+.bag-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.bag-header {
+  font-weight: 700;
+  color: #dbeefd;
+  font-size: 0.95rem;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+.bag-row + .bag-row {
+  margin-top: 0.75rem;
+}
+
+.bag-col.item {
+  flex: 3;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.bag-col.price {
+  flex: 1;
   text-align: center;
+  color: #e6eef8;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+.bag-col.action {
+  flex: 0.8;
+  display: flex;
+  justify-content: center;
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.bag-col.item img {
+  width: 88px;
+  height: 56px;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.6);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+.item-info h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: #eaf6ff;
 }
 
-.card {
-  padding: 2em;
+/* Remove button (neumorphic small icon button) */
+.remove-btn {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.25));
+  border: 1px solid rgba(255,255,255,0.03);
+  color: #cfe9ff;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6), inset 0 -6px 12px rgba(255,255,255,0.02);
+  transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
 }
 
-.read-the-docs {
-  color: #888;
+.remove-btn:hover {
+  transform: translateY(-3px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.18));
+  box-shadow: 0 14px 38px rgba(2,6,23,0.7), inset 0 -8px 16px rgba(255,255,255,0.03);
+}
+
+.remove-btn:active {
+  transform: translateY(0);
+}
+
+.remove-btn svg {
+  width: 18px;
+  height: 18px;
+  color: #dbeefd;
+}
+
+/* Summary & checkout */
+.bag-summary {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.summary-row {
+  display:flex;
+  gap: 1rem;
+  align-items: center;
+  color: #dbeefd;
+}
+
+.summary-label { font-size: 0.95rem; }
+.summary-value { font-weight:700; font-size:1.1rem; }
+
+.checkout-btn {
+  background: linear-gradient(180deg, #1b9cff 0%, #1a7fd6 100%);
+  color: white;
+  padding: 0.7rem 1.1rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 14px 34px rgba(26,127,214,0.25), inset 0 -6px 12px rgba(255,255,255,0.04);
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items:center;
+}
+
+.checkout-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Small responsive tweaks */
+@media (max-width: 800px) {
+  .bag-row { flex-direction: column; align-items:flex-start; gap:0.6rem; }
+  .bag-col.price, .bag-col.action { width:100%; text-align:left; }
+  .bag-col.item img { width:72px; height:46px; }
+  .bag-summary { flex-direction:column; align-items:flex-start; gap:0.8rem; }
+}
+
+/* Toast notifications */
+.toast {
+  position: fixed !important;
+  top: 1.5rem !important;
+  right: 1.5rem !important;
+  z-index: 2147483647 !important; /* force to top */
+  min-width: 260px !important;
+  padding: 0.9rem 1.2rem !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+  box-shadow: 0 18px 44px rgba(2,6,23,0.8) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.9rem !important;
+  font-weight: 800 !important;
+  animation: toast-in 220ms cubic-bezier(0.2,1,0.2,1) !important;
+  pointer-events: auto !important;
+  transform: translateZ(0);
+}
+
+.toast-icon {
+  font-size: 1.05rem;
+}
+
+.toast-message {
+  font-size: 1rem;
+}
+
+.toast.success { background: linear-gradient(180deg,#00d4ff,#1a7fd6) !important; color: #071428 !important; }
+.toast.info { background: linear-gradient(180deg,#6c6cff,#7a7aff) !important; }
+.toast.warning { background: linear-gradient(180deg,#ff6b6b,#ff8a6b) !important; color: #071428 !important; }
+
+@keyframes toast-in { from{ transform: translateY(-8px); opacity: 0 } to{ transform: translateY(0); opacity: 1 } }
+
+/* Library & game name color fixes for better contrast */
+.library-page .page-title {
+  color: #eaf6ff; /* bright heading */
+}
+
+.library-page .empty-text {
+  color: #bfcfe1; /* readable muted text */
+  font-weight: 500;
+}
+
+.game-card h3,
+.game-info h3,
+.category-game-title,
+.game-title {
+  color: #eaf6ff; /* ensure game titles are visible */
 }

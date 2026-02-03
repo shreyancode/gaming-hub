@@ -1,4 +1,4 @@
-import GamingWebsite from "./components/body"
+import GamingWebsite from "./GamingWebsite"
 
 
 
